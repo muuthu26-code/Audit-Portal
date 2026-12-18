@@ -250,16 +250,13 @@
             "[General Areas] Main Porch (Free of Vehicles)",
             "[General Areas] Bus Parking Area",
             "[General Areas] Exit Gate Manning (19.30 hrs to 20.00 hrs)",
-            "[General Areas] Lobby Area Restroom",
             "[General Areas] Mezzanine Area Restroom",
             "[General Areas] Arrivals remaining at 22:00",
             "[General Areas] VIP Presence/Meeting",
-            "[Food & Beverage] Spring",
-            "[Food & Beverage] Spring Patio",
             "[Food & Beverage] IRD",
             "[Food & Beverage] Myst",
             "[Food & Beverage] Myst Patio",
-            "[Food & Beverage] Mysouth",
+            "[Food & Beverage] Global Cuisine Restaurant",
             "[Food & Beverage] Banquets (Mehfil & Mehfil Lawn)",
             "[Cover Tally Check] Outlet Cover Tally",
             "[Employee Facilities] Samovar Standards Compliance",
@@ -285,7 +282,6 @@
             "[Back of the House] Indoor parking lot",
             "[Back of the House] Smoking Area",
             "[Back of the House] Basement Parking Area",
-            "[Back of the House] Dock Level", 
             "[Back of the House] Drivers Restroom",
             "[Floors] Floor Cleanliness & Pantries (IRD Trays)",
             "[Room Checks] Room Thorough Check 1",
@@ -349,13 +345,12 @@
                     if (idx === 0) newReport.items[idx].guestData = [{ name: '', room: '', feedback: '' }, { name: '', room: '', feedback: '' }, { name: '', room: '', feedback: '' }];
                     if (idx === 1) newReport.items[idx].staffData = [{ name: '', dept: '', remarks: '' }, { name: '', dept: '', remarks: '' }, { name: '', dept: '', remarks: '' }];
                     if (idx === 5) newReport.items[idx].checkInData = [{ name: '', room: '', feedback: '' }];
-                    if (idx === 28) newReport.items[idx].tallyData = [{ outlet: 'Tattva Spa', morning: '', evening: '' }, { outlet: 'Restaurant', morning: '', evening: '' }];
-                    if (idx === 32) newReport.items[idx].dropData = [{ label: '1st Drop', time1: '', time2: '' }, { label: '2nd Drop', time1: '', time2: '' }, { label: '3rd Drop', time1: '', time2: '' }];
-                    if (idx === 60) {
+                    if (idx === 25) newReport.items[idx].tallyData = [{ outlet: 'Tattva Spa', morning: '', evening: '' }, { outlet: 'Restaurant', morning: '', evening: '' }];
+                    if (idx === 29) newReport.items[idx].dropData = [{ label: '1st Drop', time1: '', time2: '' }, { label: '2nd Drop', time1: '', time2: '' }, { label: '3rd Drop', time1: '', time2: '' }];
+                    if (idx === 56) {
                         newReport.items[idx].testCallData = [
-                            { outlet: 'Spring', rings: '', staff: '' },
                             { outlet: 'Myst', rings: '', staff: '' },
-                            { outlet: 'Mysouth', rings: '', staff: '' },
+                            { outlet: 'Global Cuisine Restaurant', rings: '', staff: '' },
                             { outlet: 'IRD', rings: '', staff: '' },
                             { outlet: 'One Touch', rings: '', staff: '' }
                         ];
@@ -433,27 +428,27 @@
 
             updateTallyInteraction(rowIdx, field, value) {
                 const report = this.getCurrentReport();
-                if (report && report.items[28]) {
-                    if (!report.items[28].tallyData) report.items[28].tallyData = [{ outlet: 'Tattva Spa', morning: '', evening: '' },{ outlet: 'Restaurant', morning: '', evening: '' }];
-                    report.items[28].tallyData[rowIdx][field] = value;
+                if (report && report.items[25]) {
+                    if (!report.items[25].tallyData) report.items[25].tallyData = [{ outlet: 'Tattva Spa', morning: '', evening: '' },{ outlet: 'Restaurant', morning: '', evening: '' }];
+                    report.items[25].tallyData[rowIdx][field] = value;
                     this.saveToLocal();
                 }
             },
 
             updateDropInteraction(rowIdx, field, value) {
                 const report = this.getCurrentReport();
-                if (report && report.items[32]) {
-                    if (!report.items[32].dropData) report.items[32].dropData = [{ label: '1st Drop', time1: '', time2: '' },{ label: '2nd Drop', time1: '', time2: '' }, { label: '3rd Drop', time1: '', time2: '' }];
-                    report.items[32].dropData[rowIdx][field] = value;
+                if (report && report.items[29]) {
+                    if (!report.items[29].dropData) report.items[29].dropData = [{ label: '1st Drop', time1: '', time2: '' },{ label: '2nd Drop', time1: '', time2: '' }, { label: '3rd Drop', time1: '', time2: '' }];
+                    report.items[29].dropData[rowIdx][field] = value;
                     this.saveToLocal();
                 }
             },
 
             updateTestCallInteraction(rowIdx, field, value) {
                 const report = this.getCurrentReport();
-                if (report && report.items[60]) {
-                    if (!report.items[60].testCallData) report.items[60].testCallData = [{ outlet: 'Spring', rings: '', staff: '' },{ outlet: 'Myst', rings: '', staff: '' },{ outlet: 'Mysouth', rings: '', staff: '' },{ outlet: 'IRD', rings: '', staff: '' },{ outlet: 'One Touch', rings: '', staff: '' }];
-                    report.items[60].testCallData[rowIdx][field] = value;
+                if (report && report.items[56]) {
+                    if (!report.items[56].testCallData) report.items[56].testCallData = [{ outlet: 'Myst', rings: '', staff: '' },{ outlet: 'Global Cuisine Restaurant', rings: '', staff: '' },{ outlet: 'IRD', rings: '', staff: '' },{ outlet: 'One Touch', rings: '', staff: '' }];
+                    report.items[56].testCallData[rowIdx][field] = value;
                     this.saveToLocal();
                 }
             },
@@ -616,8 +611,8 @@
                     const question = q.replace(/\[(.*?)\]\s*/, '');
                     
                     const isBOH = cat === "Back of the House";
-                    // Allows photos for Back of House, and indices 55 & 56 which correspond to Points 56 & 57 (Room Checks)
-                    const allowPhotos = isBOH || idx === 55 || idx === 56;
+                    // Allows photos for Back of House, and indices 51 & 52 which correspond to Points 52 & 53 (Room Checks)
+                    const allowPhotos = isBOH || idx === 51 || idx === 52;
 
                     if (cat !== currentCat) {
                         const header = document.createElement('div');
@@ -640,7 +635,7 @@
                         </div>
                     `).join('');
 
-                    if (idx === 0 || idx === 1 || idx === 5 || idx === 28 || idx === 32 || idx === 60) {
+                    if (idx === 0 || idx === 1 || idx === 5 || idx === 25 || idx === 29 || idx === 56) {
                         let dataArr = [];
                         let col1 = "", col2 = "", col3 = "";
                         let updateFnName = "";
@@ -660,15 +655,15 @@
                             dataArr = item.checkInData || [{name:'', room:'', feedback:''}];
                             col1 = "Guest Name"; col2 = "Room No"; col3 = "Feedback"; updateFnName = "updateCheckInInteraction";
                             isReadOnlyCol1 = false;
-                        } else if (idx === 28) {
+                        } else if (idx === 25) {
                             dataArr = item.tallyData || [{ outlet: 'Tattva Spa', morning: '', evening: '' },{ outlet: 'Restaurant', morning: '', evening: '' }];
                             col1 = "Outlet"; col2 = "Morning"; col3 = "Evening"; updateFnName = "updateTallyInteraction";
-                        } else if (idx === 32) {
+                        } else if (idx === 29) {
                             dataArr = item.dropData || [{ label: '1st Drop', time1: '', time2: '' },{ label: '2nd Drop', time1: '', time2: '' }, { label: '3rd Drop', time1: '', time2: '' }];
                             col1 = "Drop Point"; col2 = "Time"; col3 = "No of Pax"; updateFnName = "updateDropInteraction";
                             inputTypeCol2 = "time"; inputTypeCol3 = "number";
-                        } else if (idx === 60) {
-                            dataArr = item.testCallData || [{ outlet: 'Spring', rings: '', staff: '' },{ outlet: 'Myst', rings: '', staff: '' },{ outlet: 'Mysouth', rings: '', staff: '' },{ outlet: 'IRD', rings: '', staff: '' },{ outlet: 'One Touch', rings: '', staff: '' }];
+                        } else if (idx === 56) {
+                            dataArr = item.testCallData || [{ outlet: 'Myst', rings: '', staff: '' },{ outlet: 'Global Cuisine Restaurant', rings: '', staff: '' },{ outlet: 'IRD', rings: '', staff: '' },{ outlet: 'One Touch', rings: '', staff: '' }];
                             col1 = "Outlet"; col2 = "No. of Rings"; col3 = "Staff Name"; updateFnName = "updateTestCallInteraction";
                         }
 
